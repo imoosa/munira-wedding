@@ -92,6 +92,57 @@ h1{font-size:clamp(32px,5vw,52px);margin:8px 0 4px}
 @keyframes petalWaltz{0%{transform:translate(0,-5vh) rotate(0deg)}25%{transform:translate(calc(var(--drift)*.32),28vh) rotate(100deg) rotateY(45deg)}50%{transform:translate(calc(var(--drift)*-.18),55vh) rotate(260deg)}75%{transform:translate(calc(var(--drift)*.68),85vh) rotate(380deg) rotateY(55deg)}100%{transform:translate(var(--drift),112vh) rotate(550deg)}}
 @keyframes burstFly{0%{opacity:0;transform:translate(0,0) scale(.25)}15%{opacity:.75}100%{opacity:0;transform:translate(var(--burst-x),var(--burst-y)) rotate(var(--spin)) scale(.7)}}
 @media(prefers-reduced-motion:reduce){.burst-layer{display:none}}
+
+/* The complete watercolor illustration is now the card itself, not a collection of cutout overlays. */
+.event-card{
+  display:flex;align-items:center;justify-content:center;
+  position:relative;isolation:isolate;container-type:inline-size;
+  background: #fff1e3 url("assets/card-background.webp") center / 100% 100% no-repeat;
+  aspect-ratio:4/3;width:100%;min-height:0;padding:0;border:0;
+  border-radius:12px;overflow:hidden;
+  box-shadow:0 12px 42px #74513a24
+}
+.event-card::before{display:none}
+.event-card .card-content{
+  width:60%;max-width:none;margin:0 10% 0 30%;
+  text-align:center;padding:0;
+}
+.event-card .bismillah{font-size:3.7cqw;line-height:1.25;margin:0 0 1.7cqw}
+.event-card .event-date{font-size:4.7cqw;line-height:1.12;margin:0 0 2.6cqw}
+.event-card .floral-rule{font-size:1.8cqw;margin:0 auto 2.6cqw;gap:1cqw}
+.event-card .floral-rule::before,.event-card .floral-rule::after{width:6.3cqw}
+.event-card .event-title{font-size:5.05cqw;line-height:1.13;margin:0 0 2.3cqw;font-weight:400}
+.event-card .note{font-size:2.9cqw;line-height:1.28;margin:.9cqw auto}
+.event-card .detail{font-size:3.5cqw;line-height:1.25;margin:1cqw auto;gap:1cqw}
+.event-card .detail svg{width:1.95cqw;height:1.95cqw}
+.event-card .extra{margin:1.6cqw auto 0;padding-top:1.6cqw;max-width:100%;border-color:#bd9b694d}
+.event-card .extra .note,.event-card .wish{font-size:2.65cqw;line-height:1.28;margin:1cqw auto;max-width:100%}
+.event-card.dense .event-date{font-size:4.4cqw;margin-bottom:1.7cqw}
+.event-card.dense .floral-rule{margin-bottom:1.7cqw}
+.event-card.dense .event-title{font-size:4.4cqw;margin-bottom:1.1cqw}
+.event-card.dense .note{font-size:2.5cqw}
+.event-card.dense .detail{font-size:3.0cqw;margin:.7cqw auto}
+.event-card.dense .extra .note,.event-card.dense .wish{font-size:2.6cqw}
+@media(max-width:600px){
+  .event-card{aspect-ratio:3/4;border-radius:10px;background-image:url("assets/card-background-mobile.webp");justify-content:center;}
+  .event-card .card-content{width:79%;margin:7% auto 0;}
+  .event-card .bismillah{font-size:5.1cqw;line-height:1.35;margin-bottom:2cqw;}
+  .event-card .event-date{font-size:6.5cqw;margin-bottom:3.5cqw;}
+  .event-card .event-title{font-size:7.4cqw;line-height:1.1;margin-bottom:3.8cqw;}
+  .event-card .floral-rule{font-size:2.6cqw;gap:1.8cqw;margin-bottom:3.4cqw;}
+  .event-card .floral-rule::before,.event-card .floral-rule::after{width:12cqw;}
+  .event-card .note{font-size:4.5cqw;line-height:1.2;margin:1.7cqw auto;}
+  .event-card .detail{font-size:5.5cqw;line-height:1.23;margin:1.5cqw auto;gap:1.5cqw;}
+  .event-card .detail svg{width:3.4cqw;height:3.4cqw;}
+  .event-card.dense .card-content{width:81%;margin:12% auto 0;}
+  .event-card.dense .event-date{font-size:5.8cqw;margin-bottom:2.1cqw;}
+  .event-card.dense .event-title{font-size:6.2cqw;margin-bottom:2.2cqw;}
+  .event-card.dense .floral-rule{margin-bottom:2cqw;}
+  .event-card.dense .note{font-size:3.9cqw;margin:1.2cqw auto;}
+  .event-card.dense .detail{font-size:4.5cqw;margin:1.1cqw auto;}
+  .event-card.dense .extra{padding-top:1.6cqw;margin-top:2cqw;}
+  .event-card.dense .extra .note,.event-card.dense .wish{font-size:4.0cqw;line-height:1.27;margin:1.8cqw auto;}
+}
 </style>
 </head>
 <body>
@@ -109,7 +160,6 @@ h1{font-size:clamp(32px,5vw,52px);margin:8px 0 4px}
 <section class="stage" id="stage" aria-label="Wedding event cards">
 <div class="topline"><h2 class="script">The Celebrations</h2><button id="back-cover">View opening invitation</button></div>
 <article class="event-card" id="event" tabindex="-1" aria-live="polite">
-<img class="corner-top" src="assets/blossom-top.webp" alt=""><img class="corner-bottom" src="assets/blossom-bottom.webp" alt="">
 <div class="card-content" id="content"></div>
 </article>
 <div class="navigation"><button class="navbtn" id="prev">Previous</button><div class="dots" id="dots" aria-label="Choose event"></div><button class="navbtn" id="next">Next</button></div>
@@ -123,7 +173,8 @@ h1{font-size:clamp(32px,5vw,52px);margin:8px 0 4px}
 const icons={pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M19 10c0 5-7 10-7 10S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.4"/></svg>',clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg>'};
 const events=[
 {date:'28th January 2027',title:'Shitabi, Mahendi along with<br>Mama Mosala Celebration',bismillah:true,note:'(Inshallaah)',venue:'FMB Hall',time:'From 11:00 AM onwards'},
-{date:'29th January 2027',title:'Engagement Ceremony &amp; Lunch',venue:'MSB',time:'1:00 PM',extra:'<p class="note">Baraat will arrive by 9:00 AM<br>Inshallaah</p><p class="note">Breakfast 9:00 AM · MSB</p>'},
+{date:'29th January 2027',title:'Baraat Arrival &amp; Breakfast',note:'Baraat will arrive by 9:00 AM, Inshallaah',venue:'MSB',time:'9:00 AM'},
+{date:'29th January 2027',title:'Engagement Ceremony &amp; Lunch',venue:'MSB',time:'1:00 PM'},
 {date:'29th January 2027',title:'Khushi nu Jaman',venue:'Badri Hall, Itwari',time:'8:00 PM'},
 {date:'31st January 2027',title:'Baraat and Khushi nu Jaman',venue:'Khandwa',note:'* BARAT &amp; PANNAT INSHALLAH *',time:'7:00 PM',extra:'<p class="note">[Ezan on the day; breakfast, lunch, dinner]</p><p class="wish">Your presence at the celebration will enhance the joy of the occasion and will add blessings to this happy union.</p><p class="wish">Looking forward to your presence</p>'}];
 const cover=document.getElementById('cover'),stage=document.getElementById('stage'),card=document.getElementById('event'),content=document.getElementById('content'),dots=document.getElementById('dots'),prev=document.getElementById('prev'),next=document.getElementById('next'),counter=document.getElementById('counter');
@@ -142,7 +193,7 @@ function celebrate(count=12){
 }
 const dotButtons=events.map((e,n)=>{const b=document.createElement('button');b.className='dot';b.setAttribute('aria-label','Event '+(n+1)+': '+e.title.replace(/<[^>]+>/g,' ').replace(/&amp;/g,'&'));b.addEventListener('click',()=>display(n));dots.appendChild(b);return b;});
 function detail(kind,value){return '<p class="detail">'+icons[kind]+'<span>'+value+'</span></p>';}
-function display(n){const previous=i;i=Math.min(events.length-1,Math.max(0,n));const e=events[i];content.innerHTML=(e.bismillah?'<p class="bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>':'')+'<p class="event-date">'+e.date+'</p><div class="floral-rule" aria-hidden="true">✿</div><h3 class="event-title">'+e.title+'</h3>'+ (e.note?'<p class="note">'+e.note+'</p>':'')+detail('pin',e.venue)+detail('clock',e.time)+(e.extra?'<div class="extra">'+e.extra+'</div>':'');prev.disabled=i===0;next.disabled=i===events.length-1;dotButtons.forEach((b,j)=>b.setAttribute('aria-current',String(j===i)));counter.textContent='Card '+(i+1)+' of '+events.length+' · Swipe to explore';card.classList.remove('anim','reverse');if(i<previous)card.classList.add('reverse');void card.offsetWidth;card.classList.add('anim');if(opened&&previous!==i)celebrate(9);}
+function display(n){const previous=i;i=Math.min(events.length-1,Math.max(0,n));const e=events[i];card.classList.toggle('dense',!!e.extra);content.innerHTML=(e.bismillah?'<p class="bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>':'')+'<p class="event-date">'+e.date+'</p><div class="floral-rule" aria-hidden="true">✿</div><h3 class="event-title">'+e.title+'</h3>'+ (e.note?'<p class="note">'+e.note+'</p>':'')+detail('pin',e.venue)+detail('clock',e.time)+(e.extra?'<div class="extra">'+e.extra+'</div>':'');prev.disabled=i===0;next.disabled=i===events.length-1;dotButtons.forEach((b,j)=>b.setAttribute('aria-current',String(j===i)));counter.textContent='Card '+(i+1)+' of '+events.length+' · Swipe to explore';card.classList.remove('anim','reverse');if(i<previous)card.classList.add('reverse');void card.offsetWidth;card.classList.add('anim');if(opened&&previous!==i)celebrate(9);}
 function open(){
  if(opened||opening)return;
  opening=true;
