@@ -1,0 +1,6 @@
+services:
+  - type: web
+    runtime: static
+    name: cherry-blossom-wedding-2027
+    buildCommand: echo "Static invitation ready"
+    staticPublishPath: dist
